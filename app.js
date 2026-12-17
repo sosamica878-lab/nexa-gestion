@@ -692,6 +692,8 @@
       $("#menuToggle").setAttribute("aria-expanded", String(open));
     });
 
+    $("#themeToggle").addEventListener("click", toggleTheme);
+
     $("#btnAddProduct").addEventListener("click", () => openProductForm(null));
     $("#btnAddProductEmpty").addEventListener("click", () => openProductForm(null));
     $("#btnAddEvent").addEventListener("click", () => openEventForm(null));
@@ -744,6 +746,18 @@
     });
   }
 
+  function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem("nexa-theme"); } catch (err) { /* sin almacenamiento */ }
+    const dark = saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.body.classList.toggle("dark", dark);
+  }
+
+  function toggleTheme() {
+    const dark = document.body.classList.toggle("dark");
+    try { localStorage.setItem("nexa-theme", dark ? "dark" : "light"); } catch (err) { /* sin almacenamiento */ }
+  }
+
   function initDate() {
     const now = new Date();
     const formatted = new Intl.DateTimeFormat("es-AR", {
@@ -753,6 +767,7 @@
   }
 
   /* ---------------------- Arranque ---------------------- */
+  initTheme();
   initEvents();
   initDate();
   renderAll();

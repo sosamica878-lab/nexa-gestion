@@ -6,6 +6,10 @@ Aplicación web para control de stock, organización de eventos y cálculo de ha
 
 https://sosamica878-lab.github.io/nexa-gestion/
 
+## Diseño
+
+Interfaz moderna con tema claro y oscuro, superficies suaves, animaciones sutiles y diseño responsive.
+
 ## Módulos
 
 - **Inicio:** resumen de stock, alertas, próximos eventos y haberes.
